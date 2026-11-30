@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>简易聊天室</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<section id="auth" class="auth">
+    <div class="auth-panel">
+        <p class="eyebrow">Socket.IO</p>
+        <h1>简易聊天室</h1>
+        <p class="lead">注册两个账号，用两个窗口打开本页，即可看到实时消息和在线用户。</p>
+        <div class="auth-grid">
+            <form id="login-form">
+                <h2>登录</h2>
+                <label>用户名<input name="username" required autocomplete="username"></label>
+                <label>密码<input name="password" type="password" required autocomplete="current-password"></label>
+                <button type="submit">登录</button>
+            </form>
+            <form id="register-form">
+                <h2>注册</h2>
+                <label>用户名<input name="username" required autocomplete="username"></label>
+                <label>密码<input name="password" type="password" required minlength="6" autocomplete="new-password"></label>
+                <button type="submit">注册并进入</button>
+            </form>
+        </div>
+        <p id="auth-error" class="error" hidden></p>
+    </div>
+</section>
+
+<section id="chat" class="chat" hidden>
+    <aside class="rooms">
+        <p class="brand">简讯</p>
+        <p class="muted">三个房间，消息只在当前房间广播。</p>
+        <div id="room-list"></div>
+        <button id="logout" type="button">退出</button>
+    </aside>
+    <main class="thread">
+        <header>
+            <h1 id="room-name">大厅</h1>
+            <p id="room-hint" class="muted">进入房间后只加载最近 50 条</p>
+        </header>
+        <div id="messages"></div>
+        <form id="composer">
+            <input id="text" maxlength="500" placeholder="输入消息，回车发送" autocomplete="off">
+            <button type="submit">发送</button>
+        </form>
+    </main>
+    <aside class="people">
+        <h2>在线</h2>
+        <ul id="online"></ul>
+    </aside>
+</section>
+<p id="toast" class="toast" hidden></p>
+<script src="/socket.io/socket.io.js"></script>
+<script src="/js/app.js"></script>
+</body>
+</html>
